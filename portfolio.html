@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jenish Tank — Digital Academic Portfolio</title>
+
+<style>
+/* ---------------- Theme & Variables ---------------- */
+:root{
+  --bg: #eef4ff;
+  --glass: rgba(255,255,255,0.75);
+  --nav: #0b1a45;            /* SOLID DARK BLUE */
+  --nav-alt: #143488;
+  --accent: #3f6dfc;
+  --muted: #6b7280;
+  --card-shadow: 0 10px 30px rgba(11,26,77,0.08);
+  --radius: 14px;
+  --glass-2: rgba(255,255,255,0.60);
+  --success: #1e9b7a;
+  --danger: #e15757;
+  --mono: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2,.9,.3,1);
+}
+
+/* ---------------- Reset & Base ---------------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--mono);
+  background: linear-gradient(180deg, rgba(63,109,252,0.06), rgba(10,20,70,0.01)), var(--bg);
+  color:#0b1320;
+  line-height:1.6;
+}
+
+/* ----------------------------------------------------
+   SOLID NAVBAR (VISIBLE — NO TRANSPARENCY)
+----------------------------------------------------- */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--nav);          /* SOLID DARK BLUE */
+  border-bottom: 3px solid #1e3a8a;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35); /* STRONG VISIBILITY */
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+}
+
+.logo {
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#3f6dfc,#1e3a8a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  box-shadow:0 6px 18px rgba(61,109,242,0.4);
+  font-weight:800;
+  font-size:18px;
+}
+
+.nav-links{
+  display:flex;
+  gap:14px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:1rem;
+  transition:0.25s;
+}
+
+.nav-links a:hover{
+  background:#1e3a8a;
+  box-shadow:0 6px 12px rgba(0,0,0,0.25);
+  transform:translateY(-3px);
+}
+
+.nav-links a.active{
+  background:#284cbe;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ---------------- Page Container ---------------- */
+.site {
+  max-width:1100px;
+  margin:32px auto;
+  padding:0 20px 80px;
+}
+
+/* ---------------- COVER ---------------- */
+.cover {
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:28px;
+  align-items:center;
+  margin-bottom:26px;
+}
+
+.hero-card {
+  background:var(--glass);
+  border-radius:var(--radius);
+  padding:30px;
+  box-shadow:var(--card-shadow);
+  backdrop-filter: blur(8px);
+}
+
+.hero-title{
+  margin:0;
+  color:var(--nav-alt);
+  font-size:2.1rem;
+  font-weight: 800;
+}
+
+.hero-sub{
+  color:var(--muted);
+  margin:12px 0 18px;
+  font-size:1.05rem;
+}
+
+.tagline{
+  background:linear-gradient(90deg,var(--accent), #2b4bff);
+  padding:8px 12px;
+  border-radius:10px;
+  color:white;
+  font-weight:700;
+  display:inline-block;
+}
+
+/* Profile card */
+.profile {
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  box-shadow: var(--card-shadow);
+}
+
+.profile-pic {
+  width:120px;
+  height:120px;
+  border-radius:12px;
+  object-fit:cover;
+  border:3px solid white;
+  box-shadow:0 6px 14px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------------- HEADER ---------------- -->
+<header>
+  <nav class="navbar">
+    <a href="#cover" class="brand">
+      <span class="logo">JT</span>
+      <div style="color:white">
+        <div style="font-weight:800;">Jenish Tank</div>
+        <div style="font-size:12px; opacity:0.85;">Student • Computer Science & Engineering</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#cover" class="active">Cover</a>
+      <a href="#toc">Contents</a>
+      <a href="#intro">Philosophy</a>
+      <a href="#resume">Resume</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#ethics">Ethics</a>
+      <a href="#future">Future</a>
+      <a href="#conclusion">Conclusion</a>
+    </div>
+  </nav>
+</header>
+
+
+<main class="site">
+
+<!-- ========== COVER (1) ========== -->
+<section id="cover" class="cover">
+  <div class="hero-card card">
+    <h1 class="hero-title">Jenish Tank</h1>
+    <p class="hero-sub">B.Tech — Computer Science & Engineering | CHARUSAT (5th Semester)</p>
+
+    <span class="tagline">Building ideas through logic, creativity & code</span>
+
+    <p style="margin-top:12px;color:var(--muted)">Submission Date:
+      <strong>November 2025</strong>
+    </p>
+  </div>
+
+  <aside class="profile card">
+    <img src="23BCP512D1.jpeg" alt="Profile" class="profile-pic">
+    <div>
+      <h2 style="margin:0;color:#0f2b7a;">Jenish Tank</h2>
+      <p style="color:var(--muted)">Student — CHARUSAT</p>
+      <p style="color:var(--muted)">Email: jenish.tank@example.com</p>
+    </div>
+  </aside>
+</section>
+
+
+<!-- ========== TABLE OF CONTENTS (2) ========== -->
+<section id="toc" class="section">
+  <div class="card">
+    <h3>Table of Contents</h3>
+    <div class="toc">
+      <a href="#cover">1. Cover Page</a>
+      <a href="#toc">2. Table of Contents</a>
+      <a href="#intro">3. Introduction & Learning Philosophy</a>
+      <a href="#resume">4. Resume / CV</a>
+      <a href="#projects">5. Interdisciplinary Projects</a>
+      <a href="#skills">6. Advanced Skills</a>
+      <a href="#leadership">7. Leadership</a>
+      <a href="#ethics">8. Global & Ethical Awareness</a>
+      <a href="#future">9. Future Aspirations</a>
+      <a href="#conclusion">10. Conclusion & Testimonials</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== INTRODUCTION (3) ========== -->
+<section id="intro" class="section">
+  <div class="card">
+    <h3>Introduction & Learning Philosophy</h3>
+
+    <p>
+      My learning journey has always been driven by curiosity and the desire to understand how systems work at their core.
+      I believe deeply in “learning by doing” — applying theory through real-world projects, experimentation, and continuous improvement.
+    </p>
+
+    <p>
+      <strong>Core values:</strong> Curiosity • Dedication • Ethical Responsibility • Innovation  
+      <br>
+      <strong>Learning Philosophy:</strong> I approach learning as a long-term investment — integrating logic, creativity, and reflection.
+    </p>
+
+    <div class="card" style="margin-top:12px;background:#f7faff;">
+      <strong>Quick Snapshot:</strong>
+      <ul style="color:var(--muted); margin-top:6px;">
+        <li>B.Tech, Computer Science & Engineering — CHARUSAT</li>
+        <li>Semester: 5th</li>
+        <li>Primary Interests: AI, Full-Stack Development, Blockchain</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== RESUME / CV (4) ========== -->
+<section id="resume" class="section">
+  <div class="card">
+    <h3>Resume / CV — Jenish Tank</h3>
+
+    <h4 style="color:#143488;">Education</h4>
+    <p style="color:var(--muted);">
+      B.Tech in Computer Science & Engineering — CHARUSAT (2023–Present)  
+      <br>CGPA: 8.9 (example)
+    </p>
+
+    <h4 style="color:#143488;">Experience</h4>
+    <p style="color:var(--muted);">
+      <strong>Web Development Intern — TechNova Pvt. Ltd. (2025)</strong><br>
+      Built a React-based analytics dashboard, integrated MySQL APIs, and optimized backend performance.
+    </p>
+
+    <h4 style="color:#143488;">Skills</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+      <div>
+        <p><strong>Technical Skills</strong></p>
+        <ul style="color:var(--muted);">
+          <li>C++, Python, JavaScript</li>
+          <li>React, Node.js, PHP</li>
+          <li>AI/ML Tools (Pandas, sklearn)</li>
+          <li>MySQL, MongoDB</li>
+          <li>Blockchain (Solidity, Wallet APIs)</li>
+        </ul>
+      </div>
+
+      <div>
+        <p><strong>Soft Skills</strong></p>
+        <ul style="color:var(--muted);">
+          <li>Leadership & Teamwork</li>
+          <li>Communication</li>
+          <li>Critical Thinking</li>
+          <li>Time Management</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h4 style="color:#143488;">Certifications</h4>
+    <ul style="color:var(--muted);">
+      <li>Machine Learning (Andrew Ng)</li>
+      <li>Google Cloud Fundamentals</li>
+      <li>Blockchain Architecture Certification</li>
+    </ul>
+
+    <h4 style="color:#143488;">Awards & Honors</h4>
+    <ul style="color:var(--muted);">
+      <li>Winner — University Hackathon 2024</li>
+      <li>Top 10 — CodeQuest 2023</li>
+    </ul>
+
+  </div>
+</section>
+
+
+<!-- ========== PROJECTS (5) ========== -->
+<section id="projects" class="section">
+  <div class="card">
+    <h3>Interdisciplinary Projects & Research</h3>
+
+    <p style="color:var(--muted);">
+      These projects demonstrate integration of multiple domains — software engineering, AI, data analytics, blockchain, and more.
+    </p>
+
+    <div class="project-grid">
+
+      <!-- Project 1 -->
+      <div class="project">
+        <div class="thumb"></div>
+        <div>
+          <h4>AI-Based Retail Sales Analyzer</h4>
+          <p style="color:var(--muted);">Objective: Predict sales with ML techniques.</p>
+          <p style="color:var(--muted);">Outcome: 92% prediction accuracy using Random Forest.</p>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project">
+        <div class="thumb"></div>
+        <div>
+          <h4>Blockchain Academic Records</h4>
+          <p style="color:var(--muted);">Objective: Secure certificate verification using Ethereum.</p>
+          <p style="color:var(--muted);">Innovation: QR code + smart contract validation.</p>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project">
+        <div class="thumb"></div>
+        <div>
+          <h4>Natural Language → SQL Converter</h4>
+          <p style="color:var(--muted);">Objective: Let users query DBs using English.</p>
+          <p style="color:var(--muted);">Outcome: 90% accuracy in query mapping.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== ADVANCED SKILLS (6) ========== -->
+<section id="skills" class="section">
+  <div class="card">
+    <h3>Advanced Skill Development & Mastery</h3>
+
+    <p style="color:var(--muted);">Technical expertise demonstrated through real artefacts.</p>
+
+    <div class="code" style="margin-top:12px;">
+<pre>
+// Example C++ Node creation (as per user's preference)
+struct Node* newNode(int v) {
+    struct Node* n = (struct Node*) malloc(sizeof(struct Node));
+    n->val = v;
+    n->left = n->right = NULL;
+    return n;
+}
+</pre>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== LEADERSHIP (7) ========== -->
+<section id="leadership" class="section">
+  <div class="card">
+    <h3>Collaborative & Leadership Experiences</h3>
+
+    <p style="color:var(--muted);">Roles involving teamwork, conflict handling, coordination.</p>
+
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:10px;">
+
+      <div class="card" style="flex:1;min-width:250px;">
+        <strong>Team Lead — Smart Campus Navigator</strong>
+        <p style="color:var(--muted);">Managed 5-member team, conducted sprint planning, handled conflicts with structured retrospectives.</p>
+      </div>
+
+      <div class="card" style="flex:1;min-width:250px;">
+        <strong>Hackathon Coordinator</strong>
+        <p style="color:var(--muted);">Organized events, guided participants, collaborated with faculty.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== ETHICS (8) ========== -->
+<section id="ethics" class="section">
+  <div class="card">
+    <h3>Global Awareness & Ethical Considerations</h3>
+
+    <p style="color:var(--muted);">
+      Ethical AI, fairness, privacy, and global regulatory compliance were core aspects in machine learning and blockchain projects.
+    </p>
+
+    <h4 style="color:#143488;">Case Study: Bias in ML Systems</h4>
+    <p style="color:var(--muted);">Implemented fairness metrics, balanced datasets, documented limitations.</p>
+
+    <h4 style="color:#143488;">Data Privacy</h4>
+    <p style="color:var(--muted);">Applied GDPR principles in blockchain projects using hash-based identity mapping.</p>
+
+  </div>
+</section>
+
+
+<!-- ========== FUTURE ASPIRATIONS (9) ========== -->
+<section id="future" class="section">
+  <div class="card">
+    <h3>Future Aspirations & Professional Development</h3>
+
+    <ul style="color:var(--muted);">
+      <li>Become an AI Engineer specializing in Ethical AI</li>
+      <li>Pursue MS in Artificial Intelligence</li>
+      <li>Publish research papers in AI/ML</li>
+      <li>Contribute to open-source ML projects</li>
+    </ul>
+
+  </div>
+</section>
+
+
+<!-- ========== CONCLUSION (10) ========== -->
+<section id="conclusion" class="section">
+  <div class="card">
+    <h3>Conclusion, Self-Assessment & Testimonials</h3>
+
+    <h4 style="color:#143488;">SWOT Analysis</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+      <div class="card" style="background:#f7faff;">
+        <strong>Strengths</strong>
+        <p style="color:var(--muted);">Creativity, logic, problem-solving, adaptability.</p>
+      </div>
+
+      <div class="card" style="background:#fff5f5;">
+        <strong>Weaknesses</strong>
+        <p style="color:var(--muted);">Perfectionism, occasional overthinking.</p>
+      </div>
+
+      <div class="card" style="background:#f0fff8;">
+        <strong>Opportunities</strong>
+        <p style="color:var(--muted);">AI, Blockchain, internships, networking.</p>
+      </div>
+
+      <div class="card" style="background:#fffaf0;">
+        <strong>Threats</strong>
+        <p style="color:var(--muted);">Rapid tech growth & competition.</p>
+      </div>
+
+    </div>
+
+    <h4 style="color:#143488;margin-top:14px;">Testimonials</h4>
+
+    <blockquote style="background:#f7faff;padding:12px;border-left:4px solid var(--accent);border-radius:8px;">
+      “Jenish is a dedicated learner who consistently demonstrates strong analytical and creative skills.” — <em>Professor Mehta</em>
+    </blockquote>
+
+    <blockquote style="background:#fff5f5;padding:12px;border-left:4px solid #d55;border-radius:8px;margin-top:10px;">
+      “A reliable team member with leadership qualities.” — <em>Industry Mentor</em>
+    </blockquote>
+
+  </div>
+</section>
+<!-- ========== FOOTER ========== -->
+<footer style="margin-top:40px;text-align:center;color:var(--muted);padding:20px 0;">
+  © 2025 — Digital Academic Portfolio by <strong>Jenish Tank</strong>
+</footer>
+
+</main>
+
+<!-- ========== BACK TO TOP BUTTON ========== -->
+<button id="topBtn" aria-label="Back to top">↑ Top</button>
+
+<!-- ========== SCRIPT (NAV + TOP BUTTON) ========== -->
+<script>
+// Show Back-To-Top Button on Scroll
+const topBtn = document.getElementById("topBtn");
+window.onscroll = () => {
+  if (document.documentElement.scrollTop > 350) {
+    topBtn.style.display = "block";
+  } else {
+    topBtn.style.display = "none";
+  }
+};
+
+// Smooth scroll to top
+topBtn.onclick = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+// Highlight active navbar link when clicked
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('.nav-links a').forEach(n => n.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
